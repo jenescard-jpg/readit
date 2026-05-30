@@ -123,7 +123,7 @@ export const subreddits: Subreddit[] = [
   },
   {
     id: 's3', name: 'gaming', displayName: 'Gaming',
-    description: 'A subreddit for (almost) anything related to games.',
+    description: 'A community for (almost) anything related to games.',
     icon: '🎮', banner: '#ff6314',
     members: 38500000, online: 62000, createdAt: '2008-01-25',
     rules: ['No spam', 'No toxic behavior', 'Mark spoilers'],
@@ -131,7 +131,7 @@ export const subreddits: Subreddit[] = [
   },
   {
     id: 's4', name: 'science', displayName: 'Science',
-    description: 'The science subreddit. Read about the latest advances in astronomy, biology, medicine, physics, social science, and more.',
+    description: 'The science community. Read about the latest advances in astronomy, biology, medicine, physics, social science, and more.',
     icon: '🔬', banner: '#5f99cf',
     members: 32100000, online: 18500, createdAt: '2008-01-25',
     rules: ['Peer-reviewed sources preferred', 'Be respectful', 'No pseudoscience'],
@@ -155,7 +155,7 @@ export const subreddits: Subreddit[] = [
   },
   {
     id: 's7', name: 'technology', displayName: 'Technology',
-    description: 'Subreddit dedicated to the news and discussions about the creation and use of technology.',
+    description: 'Community dedicated to the news and discussions about the creation and use of technology.',
     icon: '⚡', banner: '#46d160',
     members: 14700000, online: 12000, createdAt: '2008-01-25',
     rules: ['No spam', 'No low quality posts', 'Be constructive'],
@@ -171,7 +171,7 @@ export const subreddits: Subreddit[] = [
   },
   {
     id: 's9', name: 'funny', displayName: 'Funny',
-    description: 'Welcome to r/Funny, Reddit\'s largest humour depository.',
+    description: 'Welcome to Funny, BINDAS largest humour depository.',
     icon: '😂', banner: '#ffd635',
     members: 55600000, online: 78000, createdAt: '2008-01-25',
     rules: ['No repost spam', 'Must be funny', 'No hate speech'],
@@ -195,7 +195,7 @@ export const subreddits: Subreddit[] = [
   },
   {
     id: 's12', name: 'Showerthoughts', displayName: 'Shower Thoughts',
-    description: 'A subreddit for sharing those miniature epiphanies you have that highlight the oddities within the familiar.',
+    description: 'A community for sharing those miniature epiphanies you have that highlight the oddities within the familiar.',
     icon: '🚿', banner: '#a5a4bf',
     members: 26800000, online: 14200, createdAt: '2011-05-21',
     rules: ['Must be an original thought', 'No puns', 'Keep it clean'],

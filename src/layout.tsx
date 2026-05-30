@@ -1,6 +1,6 @@
 // Main layout wrapper for all pages
 
-export function Layout({ children, title = 'Readit - The Front Page of the Internet', user = null }: {
+export function Layout({ children, title = 'BINDAS - The Front Page of the Internet', user = null }: {
   children: any;
   title?: string;
   user?: string | null;
@@ -41,7 +41,7 @@ export function Navbar({ user }: { user?: string | null }) {
             <circle cx="10" cy="10" r="10" fill="#ff4500"/>
             <path d="M16.67 10a1.46 1.46 0 00-2.47-1 7.12 7.12 0 00-3.85-1.23l.65-3.08 2.13.45a1 1 0 101.07-.99 1 1 0 00-.96.68l-2.38-.5a.27.27 0 00-.32.2l-.73 3.44a7.14 7.14 0 00-3.89 1.23 1.46 1.46 0 10-1.61 2.39 2.87 2.87 0 000 .44c0 2.24 2.61 4.06 5.83 4.06s5.83-1.82 5.83-4.06a2.87 2.87 0 000-.44 1.46 1.46 0 00.61-1.59zM7.27 11a1 1 0 111 1 1 1 0 01-1-1zm5.58 2.71a3.58 3.58 0 01-2.85.79 3.58 3.58 0 01-2.85-.79.28.28 0 01.38-.38 3.27 3.27 0 002.47.58 3.27 3.27 0 002.47-.58.28.28 0 01.38.38zm-.19-1.71a1 1 0 111-1 1 1 0 01-1 1z" fill="white"/>
           </svg>
-          <span class="logo-text">readit</span>
+          <span class="logo-text">BINDAS</span>
         </a>
 
         {/* Community Dropdown */}
@@ -50,11 +50,11 @@ export function Navbar({ user }: { user?: string | null }) {
           <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
           <div class="community-dropdown-menu" id="communityMenu">
             <div class="dropdown-section-label">Your Communities</div>
-            <a href="/r/programming" class="dropdown-item"><span>💻</span> r/programming</a>
-            <a href="/r/gaming" class="dropdown-item"><span>🎮</span> r/gaming</a>
-            <a href="/r/science" class="dropdown-item"><span>🔬</span> r/science</a>
-            <a href="/r/worldnews" class="dropdown-item"><span>🌍</span> r/worldnews</a>
-            <a href="/r/funny" class="dropdown-item"><span>😂</span> r/funny</a>
+            <a href="/r/programming" class="dropdown-item"><span>💻</span> programming</a>
+            <a href="/r/gaming" class="dropdown-item"><span>🎮</span> gaming</a>
+            <a href="/r/science" class="dropdown-item"><span>🔬</span> science</a>
+            <a href="/r/worldnews" class="dropdown-item"><span>🌍</span> worldnews</a>
+            <a href="/r/funny" class="dropdown-item"><span>😂</span> funny</a>
             <div class="dropdown-divider" />
             <div class="dropdown-section-label">Feeds</div>
             <a href="/" class="dropdown-item"><span>🏠</span> Home</a>
@@ -73,7 +73,7 @@ export function Navbar({ user }: { user?: string | null }) {
             <div class="search-icon">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
             </div>
-            <input type="text" name="q" placeholder="Search Readit" class="search-input" id="searchInput" autocomplete="off" />
+            <input type="text" name="q" placeholder="Search BINDAS" class="search-input" id="searchInput" autocomplete="off" />
           </form>
         </div>
 
@@ -136,7 +136,7 @@ export function CreatePostModal() {
           </div>
           <div id="subSelectList" class="sub-select-list" style="display:none">
             {['programming', 'gaming', 'science', 'worldnews', 'funny', 'aww', 'technology', 'movies', 'food', 'askreddit'].map(s => (
-              <div class="sub-select-item" onclick={`selectSubreddit('${s}')`}>r/{s}</div>
+              <div class="sub-select-item" onclick={`selectSubreddit('${s}')`}>{s}</div>
             ))}
           </div>
 
@@ -210,7 +210,7 @@ export function AuthModal() {
                 <circle cx="10" cy="10" r="10" fill="#ff4500"/>
                 <path d="M16.67 10a1.46 1.46 0 00-2.47-1 7.12 7.12 0 00-3.85-1.23l.65-3.08 2.13.45a1 1 0 101.07-.99 1 1 0 00-.96.68l-2.38-.5a.27.27 0 00-.32.2l-.73 3.44a7.14 7.14 0 00-3.89 1.23 1.46 1.46 0 10-1.61 2.39 2.87 2.87 0 000 .44c0 2.24 2.61 4.06 5.83 4.06s5.83-1.82 5.83-4.06a2.87 2.87 0 000-.44 1.46 1.46 0 00.61-1.59zM7.27 11a1 1 0 111 1 1 1 0 01-1-1zm5.58 2.71a3.58 3.58 0 01-2.85.79 3.58 3.58 0 01-2.85-.79.28.28 0 01.38-.38 3.27 3.27 0 002.47.58 3.27 3.27 0 002.47-.58.28.28 0 01.38.38zm-.19-1.71a1 1 0 111-1 1 1 0 01-1 1z" fill="white"/>
               </svg>
-              <p>Welcome to Readit</p>
+              <p>Welcome to BINDAS</p>
               <p>The front page of the internet</p>
             </div>
           </div>
@@ -234,7 +234,7 @@ export function AuthModal() {
               <input type="password" id="loginPassword" placeholder="Password" class="auth-input" />
               <div class="auth-forgot"><a href="#">Forgot your username or password?</a></div>
               <button class="btn-primary auth-submit" onclick="submitLogin()">Log In</button>
-              <p class="auth-switch">New to Readit? <button onclick="switchAuth('signup')" class="auth-switch-btn">Sign Up</button></p>
+              <p class="auth-switch">New to BINDAS? <button onclick="switchAuth('signup')" class="auth-switch-btn">Sign Up</button></p>
             </div>
 
             {/* Signup Form */}

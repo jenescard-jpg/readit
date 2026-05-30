@@ -75,7 +75,7 @@ export function PostCard({ post, compact = false }: { post: Post; compact?: bool
         <div class="post-main">
           {/* Meta */}
           <div class="post-meta">
-            <a href={`/r/${post.subreddit}`} class="subreddit-link">r/{post.subreddit}</a>
+            <a href={`/r/${post.subreddit}`} class="subreddit-link">{post.subreddit}</a>
             <span class="meta-separator">•</span>
             <span class="posted-by">Posted by <a href={`/u/${post.author}`} class="user-link">u/{post.author}</a></span>
             <span class="meta-separator">•</span>
@@ -200,7 +200,7 @@ export function SubredditSideCard({ sub }: { sub: Subreddit }) {
         </div>
       </div>
       <div class="sidebar-card-body">
-        <h3 class="sidebar-sub-name">r/{sub.name}</h3>
+        <h3 class="sidebar-sub-name">{sub.name}</h3>
         <p class="sidebar-sub-desc">{sub.description}</p>
         <div class="sidebar-stats">
           <div class="stat-item">
@@ -235,7 +235,7 @@ export function PopularCommunitiesSidebar({ subs }: { subs: Subreddit[] }) {
             <span class="community-rank">{i + 1}</span>
             <span class="community-icon-small">{sub.icon}</span>
             <div class="community-info">
-              <span class="community-name">r/{sub.name}</span>
+              <span class="community-name">{sub.name}</span>
               <span class="community-members">{formatNumber(sub.members)} members</span>
             </div>
             <button class="btn-join-small" onclick="event.preventDefault(); toggleJoin(this)">Join</button>
@@ -256,11 +256,11 @@ export function HomeSidebar({ subs }: { subs: Subreddit[] }) {
         <div class="premium-header">
           <span class="premium-icon">🏆</span>
           <div>
-            <div class="premium-title">Reddit Premium</div>
-            <div class="premium-desc">The best Reddit experience, with monthly Coins</div>
+            <div class="premium-title">BINDAS Premium</div>
+            <div class="premium-desc">The best BINDAS experience, with monthly Coins</div>
           </div>
         </div>
-        <button class="btn-premium" onclick="alert('Reddit Premium is not available in this demo')">Try Now</button>
+        <button class="btn-premium" onclick="alert('BINDAS Premium is not available in this demo')">Try Now</button>
       </div>
 
       {/* Create Post */}
@@ -298,7 +298,7 @@ export function HomeSidebar({ subs }: { subs: Subreddit[] }) {
             <a href="#">Privacy Policy</a>
             <a href="#">User Agreement</a>
           </div>
-          <p class="reddit-copyright">Reddit Inc © 2024. All rights reserved.</p>
+          <p class="reddit-copyright">BINDAS © 2024. All rights reserved.</p>
         </div>
       </div>
     </aside>

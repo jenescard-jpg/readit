@@ -17,7 +17,7 @@ app.use('/static/*', serveStatic({ root: './' }))
 
 // ─── Helper: get logged-in user ───────────────────────────────────────────────
 function getUser(c: any): string | null {
-  return getCookie(c, 'reddit_user') || null
+  return getCookie(c, 'bindas_user') || null
 }
 
 // ─── HOME PAGE ────────────────────────────────────────────────────────────────
@@ -31,7 +31,7 @@ app.get('/', (c) => {
   else feed.sort((a, b) => (b.upvotes - b.downvotes) - (a.upvotes - a.downvotes)) // hot
 
   return c.html(
-    <Layout title="Readit – The Front Page of the Internet" user={user}>
+    <Layout title="BINDAS – The Front Page of the Internet" user={user}>
       <div class="page-content">
         <main class="main-content">
           {/* Hero banner for guests */}
@@ -44,7 +44,7 @@ app.get('/', (c) => {
                 </svg>
                 <div>
                   <strong>The front page of the internet</strong>
-                  <span>Become a Readit member and join one of thousands of communities.</span>
+                  <span>Become a BINDAS member and join one of thousands of communities.</span>
                 </div>
                 <div class="hero-btns">
                   <button class="btn-primary" onclick="openAuthModal('signup')">Sign Up</button>
@@ -71,7 +71,7 @@ app.get('/popular', (c) => {
   const user = getUser(c)
   const feed = [...posts].sort((a, b) => (b.upvotes - b.downvotes) - (a.upvotes - a.downvotes))
   return c.html(
-    <Layout title="Popular – Readit" user={user}>
+    <Layout title="Popular – BINDAS" user={user}>
       <div class="page-content">
         <main class="main-content">
           <FeedSort active="top" />
@@ -93,7 +93,7 @@ app.get('/all', (c) => {
   if (sort === 'new') feed.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   else feed.sort((a, b) => b.upvotes - a.upvotes)
   return c.html(
-    <Layout title="All – Readit" user={user}>
+    <Layout title="All – BINDAS" user={user}>
       <div class="page-content">
         <main class="main-content">
           <FeedSort active={sort} />
@@ -112,7 +112,7 @@ app.get('/r/:name', (c) => {
   const user = getUser(c)
   const name = c.req.param('name')
   const sub = getSubredditByName(name)
-  if (!sub) return c.html(<Layout title="Not Found – Readit" user={user}><div class="not-found"><h1>Sorry, there aren't any communities on Readit with that name.</h1><p>This community may have been banned or the community name is incorrect.</p><a href="/" class="btn-primary">Go Home</a></div></Layout>, 404)
+  if (!sub) return c.html(<Layout title="Not Found – BINDAS" user={user}><div class="not-found"><h1>Sorry, there aren't any communities on BINDAS with that name.</h1><p>This community may have been banned or the community name is incorrect.</p><a href="/" class="btn-primary">Go Home</a></div></Layout>, 404)
 
   const sort = c.req.query('sort') || 'hot'
   let feed = getPostsBySubreddit(name)
@@ -120,14 +120,14 @@ app.get('/r/:name', (c) => {
   else if (sort === 'top') feed.sort((a, b) => (b.upvotes - b.downvotes) - (a.upvotes - a.downvotes))
 
   return c.html(
-    <Layout title={`r/${sub.name} – Readit`} user={user}>
+    <Layout title={`${sub.name} – BINDAS`} user={user}>
       {/* Subreddit Banner */}
       <div class="subreddit-banner" style={`background:${sub.banner}`}>
         <div class="subreddit-banner-content">
           <div class="subreddit-icon-large">{sub.icon}</div>
           <div class="subreddit-header-info">
             <h1 class="subreddit-title">{sub.displayName}</h1>
-            <span class="subreddit-name-tag">r/{sub.name}</span>
+            <span class="subreddit-name-tag">{sub.name}</span>
           </div>
           <button class="btn-join-hero" onclick="toggleJoin(this)">Join</button>
         </div>
@@ -141,7 +141,7 @@ app.get('/r/:name', (c) => {
             : (
               <div class="empty-feed">
                 <div class="empty-icon">{sub.icon}</div>
-                <h3>No posts yet in r/{sub.name}</h3>
+                <h3>No posts yet in {sub.name}</h3>
                 <p>Be the first to share something!</p>
                 <button class="btn-primary" onclick="openCreatePost()">Create Post</button>
               </div>
@@ -155,7 +155,7 @@ app.get('/r/:name', (c) => {
           {/* Rules */}
           {sub.rules.length > 0 && (
             <div class="sidebar-card">
-              <div class="sidebar-card-header">r/{sub.name} Rules</div>
+              <div class="sidebar-card-header">{sub.name} Rules</div>
               <div class="sidebar-card-body">
                 <ol class="rules-list">
                   {sub.rules.map((rule, i) => (
@@ -194,7 +194,7 @@ app.get('/post/:id', (c) => {
   const id = c.req.param('id')
   const post = getPostById(id)
   if (!post) return c.html(
-    <Layout title="Not Found – Readit" user={user}>
+    <Layout title="Not Found – BINDAS" user={user}>
       <div class="not-found">
         <h1>Post not found</h1>
         <a href="/" class="btn-primary">Go Home</a>
@@ -214,7 +214,7 @@ app.get('/post/:id', (c) => {
   const score = post.upvotes - post.downvotes
 
   return c.html(
-    <Layout title={`${post.title} – r/${post.subreddit} – Readit`} user={user}>
+    <Layout title={`${post.title} – ${post.subreddit} – BINDAS`} user={user}>
       <div class="page-content post-detail-page">
         <main class="main-content">
           {/* Post Detail Card */}
@@ -233,7 +233,7 @@ app.get('/post/:id', (c) => {
             <div class="post-detail-body">
               {/* Meta */}
               <div class="post-meta">
-                <a href={`/r/${post.subreddit}`} class="subreddit-link">r/{post.subreddit}</a>
+                <a href={`/r/${post.subreddit}`} class="subreddit-link">{post.subreddit}</a>
                 <span class="meta-separator">•</span>
                 <span class="posted-by">Posted by <a href={`/u/${post.author}`} class="user-link">u/{post.author}</a></span>
                 <span class="meta-separator">•</span>
@@ -348,7 +348,7 @@ app.get('/post/:id', (c) => {
         <aside class="sidebar">
           {sub && <SubredditSideCard sub={sub} />}
           <div class="sidebar-card">
-            <div class="sidebar-card-header">Posting to r/{post.subreddit}</div>
+            <div class="sidebar-card-header">Posting to {post.subreddit}</div>
             <div class="sidebar-card-body">
               <ul class="posting-rules">
                 <li>Remember the human</li>
@@ -371,8 +371,8 @@ app.get('/u/:username', (c) => {
   const username = c.req.param('username')
   const profile = getUserByUsername(username)
   if (!profile) return c.html(
-    <Layout title="User Not Found – Readit" user={loggedUser}>
-      <div class="not-found"><h1>Sorry, nobody on Readit goes by that name.</h1><a href="/" class="btn-primary">Go Home</a></div>
+    <Layout title="User Not Found – BINDAS" user={loggedUser}>
+      <div class="not-found"><h1>Sorry, nobody on BINDAS goes by that name.</h1><a href="/" class="btn-primary">Go Home</a></div>
     </Layout>, 404
   )
 
@@ -380,7 +380,7 @@ app.get('/u/:username', (c) => {
   const userComments = comments.filter(c => c.author === username)
 
   return c.html(
-    <Layout title={`u/${profile.username} – Readit`} user={loggedUser}>
+    <Layout title={`u/${profile.username} – BINDAS`} user={loggedUser}>
       <div class="profile-banner">
         <div class="profile-banner-inner">
           <div class="profile-avatar-wrap">
@@ -434,7 +434,7 @@ app.get('/u/:username', (c) => {
                         <a href={`/post/${cmt.postId}`} class="comment-post-link">
                           {posts.find(p => p.id === cmt.postId)?.title || 'Post'}
                         </a>
-                        <span> • r/{posts.find(p => p.id === cmt.postId)?.subreddit}</span>
+                        <span> • {posts.find(p => p.id === cmt.postId)?.subreddit}</span>
                       </div>
                       <div class="user-comment-body">{cmt.content}</div>
                       <div class="user-comment-meta">
@@ -496,7 +496,7 @@ app.get('/search', (c) => {
   )
 
   return c.html(
-    <Layout title={`Search results for "${query}" – Readit`} user={user}>
+    <Layout title={`Search results for "${query}" – BINDAS`} user={user}>
       <div class="page-content">
         <main class="main-content">
           <div class="search-header">
@@ -525,7 +525,7 @@ app.get('/search', (c) => {
                     <a href={`/r/${sub.name}`} class="community-search-card">
                       <div class="cs-icon">{sub.icon}</div>
                       <div class="cs-info">
-                        <div class="cs-name">r/{sub.name}</div>
+                        <div class="cs-name">{sub.name}</div>
                         <div class="cs-desc">{sub.description.slice(0, 80)}...</div>
                         <div class="cs-members">{formatNumber(sub.members)} members</div>
                       </div>
@@ -551,7 +551,7 @@ app.get('/communities', (c) => {
   const user = getUser(c)
   const sortedSubs = [...subreddits].sort((a, b) => b.members - a.members)
   return c.html(
-    <Layout title="Communities – Readit" user={user}>
+    <Layout title="Communities – BINDAS" user={user}>
       <div class="page-content">
         <main class="main-content wide">
           <div class="communities-page-header">
@@ -566,7 +566,7 @@ app.get('/communities', (c) => {
                   <div class="cpc-icon">{sub.icon}</div>
                 </div>
                 <div class="cpc-body">
-                  <a href={`/r/${sub.name}`} class="cpc-name">r/{sub.name}</a>
+                  <a href={`/r/${sub.name}`} class="cpc-name">{sub.name}</a>
                   <p class="cpc-desc">{sub.description.slice(0, 100)}{sub.description.length > 100 ? '...' : ''}</p>
                   <div class="cpc-stats">
                     <span>{formatNumber(sub.members)} members</span>
@@ -590,7 +590,7 @@ app.post('/api/auth/login', async (c) => {
   const { username, password } = await c.req.json()
   const user = users.find(u => u.username === username && u.password === password)
   if (!user) return c.json({ error: 'Invalid credentials' }, 401)
-  setCookie(c, 'reddit_user', user.username, { path: '/', maxAge: 86400 * 30, httpOnly: false, sameSite: 'Lax' })
+  setCookie(c, 'bindas_user', user.username, { path: '/', maxAge: 86400 * 30, httpOnly: false, sameSite: 'Lax' })
   return c.json({ success: true, username: user.username, karma: user.karma })
 })
 
@@ -605,13 +605,13 @@ app.post('/api/auth/signup', async (c) => {
     karma: 1, createdAt: new Date().toISOString().split('T')[0], bio: ''
   }
   users.push(newUser)
-  setCookie(c, 'reddit_user', newUser.username, { path: '/', maxAge: 86400 * 30, httpOnly: false, sameSite: 'Lax' })
+  setCookie(c, 'bindas_user', newUser.username, { path: '/', maxAge: 86400 * 30, httpOnly: false, sameSite: 'Lax' })
   return c.json({ success: true, username: newUser.username })
 })
 
 // Auth: Logout
 app.post('/api/auth/logout', (c) => {
-  deleteCookie(c, 'reddit_user', { path: '/' })
+  deleteCookie(c, 'bindas_user', { path: '/' })
   return c.json({ success: true })
 })
 

@@ -6,11 +6,11 @@
 
 // ─── State ────────────────────────────────────────────────────────────────────
 const state = {
-  user: getCookie('reddit_user') || null,
-  votes: JSON.parse(localStorage.getItem('readit_votes') || '{}'),
-  saved: JSON.parse(localStorage.getItem('readit_saved') || '[]'),
-  joined: JSON.parse(localStorage.getItem('readit_joined') || '[]'),
-  darkMode: localStorage.getItem('readit_dark') === 'true',
+  user: getCookie('bindas_user') || null,
+  votes: JSON.parse(localStorage.getItem('bindas_votes') || '{}'),
+  saved: JSON.parse(localStorage.getItem('bindas_saved') || '[]'),
+  joined: JSON.parse(localStorage.getItem('bindas_joined') || '[]'),
+  darkMode: localStorage.getItem('bindas_dark') === 'true',
   currentPostType: 'text',
   selectedSubreddit: null,
 };
@@ -41,7 +41,7 @@ function initDarkMode() {
 
 function toggleDarkMode() {
   state.darkMode = !state.darkMode;
-  localStorage.setItem('readit_dark', state.darkMode);
+  localStorage.setItem('bindas_dark', state.darkMode);
   document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : '');
   const btn = document.getElementById('darkToggle');
   if (btn) btn.textContent = state.darkMode ? '☀️' : '🌙';
@@ -123,7 +123,7 @@ async function handleVote(btn, id, type, action) {
     scoreEl.textContent = formatNumber(current + delta);
   }
 
-  localStorage.setItem('readit_votes', JSON.stringify(state.votes));
+  localStorage.setItem('bindas_votes', JSON.stringify(state.votes));
 
   // API call
   try {
@@ -204,7 +204,7 @@ async function submitSignup() {
     const data = await res.json();
     if (res.ok) {
       state.user = data.username;
-      showToast(`Welcome to Readit, ${data.username}! 🎉`, 'success');
+      showToast(`Welcome to BINDAS, ${data.username}! 🎉`, 'success');
       closeModal('authModal');
       setTimeout(() => location.reload(), 800);
     } else {
@@ -440,7 +440,7 @@ function savePost(btn) {
     btn.style.color = '';
     showToast('Post unsaved', 'success');
   }
-  localStorage.setItem('readit_saved', JSON.stringify(state.saved));
+  localStorage.setItem('bindas_saved', JSON.stringify(state.saved));
 }
 
 // ─── Join Communities ─────────────────────────────────────────────────────────
@@ -497,7 +497,7 @@ function toggleJoin(btn) {
     setJoinedState(btn, false);
     showToast(`Left r/${subName}`, 'success');
   }
-  localStorage.setItem('readit_joined', JSON.stringify(state.joined));
+  localStorage.setItem('bindas_joined', JSON.stringify(state.joined));
 }
 
 // ─── Share ────────────────────────────────────────────────────────────────────
